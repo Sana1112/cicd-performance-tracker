@@ -1,4 +1,4 @@
-name: B-baseline
+name: B-caching
 on: workflow_dispatch
 jobs:
   test-and-lint:
