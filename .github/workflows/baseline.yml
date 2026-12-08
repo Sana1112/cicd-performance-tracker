@@ -1,0 +1,17 @@
+name: baseline
+on: workflow_dispatch
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Style check
+        run: ruff check .
+      - name: Unit tests
+        run: pytest tests/unit
+      - name: Integration tests
+        run: pytest tests/integration
